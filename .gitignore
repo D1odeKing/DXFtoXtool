@@ -1,0 +1,13 @@
+# build output and the bundled ODA converter (proprietary; download it yourself, see README)
+build/
+release/
+dist/
+vendor/
+*.spec
+__pycache__/
+.pytest_cache/
+*.pyc
+# drawings and generated jobs
+*.dwg
+*.dxf
+*.xcs

@@ -1,0 +1,122 @@
+{
+ "isFill": false,
+ "type": "PATH",
+ "processingType": "VECTOR_ENGRAVING",
+ "data": {
+  "VECTOR_CUTTING": {
+   "materialType": "customize",
+   "parameter": {
+    "customize": {
+     "processingLightSource": "blue",
+     "power": 1,
+     "speed": 16,
+     "repeat": 1,
+     "enableKerf": false,
+     "kerfDistance": 0,
+     "enableBreakPoint": false,
+     "breakPointSize": 0.5,
+     "breakPointCount": 2,
+     "breakPointMode": "count",
+     "breakPointDistance": 100,
+     "breakPointPower": 0,
+     "frequency": 30
+    }
+   }
+  },
+  "VECTOR_ENGRAVING": {
+   "materialType": "customize",
+   "parameter": {
+    "customize": {
+     "speed": 20,
+     "processingLightSource": "blue",
+     "power": 1,
+     "repeat": 1,
+     "frequency": 30,
+     "enableKerf": false,
+     "kerfDistance": 0
+    }
+   }
+  },
+  "FILL_VECTOR_ENGRAVING": {
+   "materialType": "customize",
+   "parameter": {
+    "customize": {
+     "bitmapEngraveMode": "normal",
+     "speed": 80,
+     "density": 100,
+     "dotDuration": 100,
+     "dpi": 500,
+     "processingLightSource": "blue",
+     "power": 1,
+     "repeat": 1,
+     "bitmapScanMode": "zMode",
+     "frequency": 30,
+     "scanAngle": 0,
+     "angleType": 2,
+     "crossAngle": false
+    }
+   }
+  },
+  "BITMAP_ENGRAVING": {
+   "materialType": "customize",
+   "parameter": {
+    "customize": {
+     "processingLightSource": "blue",
+     "power": 10,
+     "powerMinMaxRange": [
+      1,
+      10
+     ],
+     "speed": 80,
+     "repeat": 1,
+     "bitmapMode": "grayscale",
+     "dpi": 500,
+     "bitmapScanMode": "zMode",
+     "bitmapEngraveMode": "dot",
+     "dotDuration": 100,
+     "frequency": 30
+    }
+   }
+  },
+  "RELIEF": {
+   "materialType": "customize",
+   "parameter": {
+    "customize": {
+     "processingLightSource": "blue",
+     "power": 1,
+     "speed": 80,
+     "repeat": 1,
+     "bitmapScanMode": "zMode",
+     "sliceNumber": 256,
+     "density": 100,
+     "processAngle": 15,
+     "zAxisMove": false,
+     "zLayers": 1,
+     "zDecline": 0.01,
+     "frequency": 30
+    }
+   }
+  },
+  "INTAGLIO": {
+   "materialType": "customize",
+   "parameter": {
+    "customize": {
+     "bitmapEngraveMode": "normal",
+     "speed": 80,
+     "density": 100,
+     "processingLightSource": "blue",
+     "power": 1,
+     "repeat": 1,
+     "bitmapScanMode": "zMode",
+     "sliceNumber": 100,
+     "processAngle": 15,
+     "zAxisMove": false,
+     "zLayers": 1,
+     "zDecline": 0.01,
+     "frequency": 30
+    }
+   }
+  }
+ },
+ "processIgnore": true
+}
