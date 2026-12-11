@@ -85,9 +85,22 @@ def _font_available(name: str) -> bool:
     return fonts.font_manager.has_font(name)
 
 
+def _normalize(msp) -> None:
+    """Even out quirks of LibreDWG's DXF output so it renders exactly like AutoCAD's."""
+    for m in msp.query("MTEXT"):
+        cols = m.columns
+        if cols is not None and cols.column_type == 0 and cols.count <= 1:
+            m._columns = None  # empty "no columns" record: drawn as extra column boxes otherwise
+    for h in msp.query("HATCH"):
+        name = h.dxf.get("pattern_name", "")
+        if h.dxf.get("solid_fill", 0) and name.upper().startswith("SOLID,"):
+            h.dxf.pattern_name = "SOLID"  # "SOLID,_O" (outer style suffix)
+
+
 def load(path: Path, *, dxf_path: Path | None = None) -> Drawing:
     doc = ezdxf.readfile(dxf_path or path)
     msp = doc.modelspace()
+    _normalize(msp)
 
     missing = sorted({st.dxf.font for st in doc.styles
                       if st.dxf.font and not _font_available(st.dxf.font)

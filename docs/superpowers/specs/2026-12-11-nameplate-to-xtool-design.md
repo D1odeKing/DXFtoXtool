@@ -1,4 +1,4 @@
-# Nameplate → xTool: design
+# DXFtoXtool: design
 
 ## Intent
 Nameplate drawings (AutoCAD DWG) contain a whole nameplate: printed labels, boxes, logo, address
@@ -29,12 +29,12 @@ profile, and xTool Creative Space opens with only the parts to etch, at exact 1:
 3. DXF straight into xTool. xTool's DXF import drops or mangles text and unitless scale. Rejected.
 
 ## Decisions
-- DWG read via ODA File Converter (free, signed by Open Design Alliance), embedded in the one-file exe (not in the repo).
+- DWG read via LibreDWG dwg2dxf (GNU, GPL-3.0), embedded in the one-file exe. ODA File Converter was tried first and dropped: its terms forbid bundling and commercial use by non-members.
 - Python + ezdxf rendering (handles TEXT/MTEXT/hatch/spline/blocks); tkinter GUI; PyInstaller one-file exe.
 - Drawing units: from `$INSUNITS`; these files are unitless (6 × 6 plate), so default is inches, set per profile.
 - Optional alignment frame = full drawing extents (the plate outline), on its own xTool layer "Guide", to line
   up on the camera image, then hide/delete before burning.
 - Text uses the drawing's SHX fonts (SIMPLEX, DBOLD.shx) when a fonts folder is set; otherwise ezdxf's nearest
   substitute, with a visible warning.
-- Profiles and settings in `%APPDATA%\NameplateToXtool\settings.json`.
+- Profiles and settings in `%APPDATA%\DXFtoXtool\settings.json`.
 - Output: `<file name> - xTool.xcs` next to the source drawing (configurable folder).

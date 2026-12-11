@@ -10,13 +10,13 @@ from nameplate import convert, render, settings, xcs
 # set NAMEPLATE_SAMPLES to a folder of .dwg files whose values are on a "Characters" layer.
 _SAMPLE_DIR = os.environ.get("NAMEPLATE_SAMPLES")
 SAMPLES = sorted(Path(_SAMPLE_DIR).glob("*.dwg")) if _SAMPLE_DIR else []
-needs = pytest.mark.skipif(not SAMPLES or not convert.find_oda(), reason="NAMEPLATE_SAMPLES / ODA not available")
+needs = pytest.mark.skipif(not SAMPLES or not convert.find_converter(), reason="NAMEPLATE_SAMPLES / dwg2dxf not available")
 
 
 @pytest.fixture(scope="module")
 def drawing(tmp_path_factory):
     dwg = SAMPLES[-1]
-    return render.load(dwg, dxf_path=convert.dwg_to_dxf(dwg, convert.find_oda()))
+    return render.load(dwg, dxf_path=convert.dwg_to_dxf(dwg, convert.find_converter()))
 
 
 @needs
@@ -82,3 +82,20 @@ def test_nudge_moves_values_not_guide(tmp_path):
     assert (guide["x"], guide["y"]) == (10, 10)
     entries = dict(doc["device"]["data"]["value"][0][1]["displays"]["value"])
     assert entries[guide["id"]]["processIgnore"] is True
+
+
+def test_normalize_libredwg_quirks():
+    import ezdxf
+    from ezdxf.entities.mtext import MTextColumns
+    doc = ezdxf.new()
+    msp = doc.modelspace()
+    h = msp.add_hatch()
+    h.set_solid_fill()
+    h.dxf.pattern_name = "SOLID,_O"
+    m = msp.add_mtext("x")
+    cols = MTextColumns()
+    cols.column_type, cols.count = 0, 1  # LibreDWG's empty "no columns" placeholder
+    m._columns = cols
+    render._normalize(msp)
+    assert h.dxf.pattern_name == "SOLID"
+    assert not m.has_columns

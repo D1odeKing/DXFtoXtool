@@ -1,16 +1,22 @@
-"""Profiles and settings, stored as JSON in %APPDATA%\\NameplateToXtool\\settings.json."""
+"""Profiles and settings, stored as JSON in %APPDATA%\\DXFtoXtool\\settings.json."""
 from __future__ import annotations
 
 import json
 import os
+import shutil
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 
 def settings_path() -> Path:
-    base = Path(os.environ.get("APPDATA", Path.home())) / "NameplateToXtool"
+    root = Path(os.environ.get("APPDATA", Path.home()))
+    base = root / "DXFtoXtool"
     base.mkdir(parents=True, exist_ok=True)
-    return base / "settings.json"
+    path = base / "settings.json"
+    old = root / "NameplateToXtool" / "settings.json"  # name used before the rename
+    if not path.exists() and old.exists():
+        shutil.copy2(old, path)
+    return path
 
 
 @dataclass
@@ -28,7 +34,7 @@ class Profile:
 class Settings:
     profiles: list[Profile] = field(default_factory=list)
     last_profile: str = ""
-    oda_path: str = ""
+    converter_path: str = ""      # blank: bundled LibreDWG dwg2dxf
     fonts_dir: str = ""
     output_dir: str = ""          # empty: next to the source drawing
     template_xcs: str = ""        # optional .xcs saved for your laser (machine type)
